@@ -2,16 +2,14 @@ let humanScore = 0;
 let computerScore = 0;
 choiceArr = ["rock", "paper", "scissors"];
 
-function playGame(){
-    console.log("GAME START!");
-    
-    for (let i = 1; i < 6; i++){
-        let humanChoice = getHumanChoice();
-        let computerChoice = getComputerChoice();
+const results = document.getElementById("results");
+const btn = document.getElementById("rps-choice");
+btn.addEventListener("click", playRound);
 
-        console.log(`Round ${i}`);
-        playRound(humanChoice, computerChoice);
-    }
+
+function playGame(){
+    
+    console.log("GAME START!");
 
     if (humanScore == computerScore){
         console.log("Game Over! It's a tie!");
@@ -26,6 +24,9 @@ function playGame(){
 }
 
 function playRound(humanChoice, computerChoice){
+
+    const humanChoice = btn.textContent;
+
     console.log(`${humanChoice} (You) vs ${computerChoice} (Computer)`);
 
     if (humanChoice == computerChoice){
@@ -62,6 +63,16 @@ function playRound(humanChoice, computerChoice){
         console.log("You win this round!");
         humanScore = humanScore + 1;
     }
+
+
+    const humanScoreUI = document.createElement("p");
+    humanScoreUI.textContent = humanScore;
+    humanScoreUI.style.fontSize = "20px";
+    const computerScoreUI = document.createElement("p");
+    computerScoreUI.textContent = computerScore;
+
+    results.appendChild(humanScoreUI);
+    results.appendChild(computerScoreUI);
     
 }
 
